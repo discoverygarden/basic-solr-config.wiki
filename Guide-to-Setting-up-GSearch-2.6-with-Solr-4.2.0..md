@@ -25,6 +25,48 @@ cp -r /opt/solr/example/solr/collection1 $FEDORA_HOME/solr/
 # Update the solr schema.xml
 First backup the existing Schema, for reference incase any problems occur.
 
+
+Some potential problems with using the basic-solr-config schema.xml
+
+### Error loading class 'solr.EnglishPorterFilterFactory'
+
+collection1: org.apache.solr.common.SolrException:org.apache.solr.common.SolrException: Plugin init failure for [schema.xml] fieldType "text": Plugin init failure for [schema.xml] analyzer/filter: Error loading class 'solr.EnglishPorterFilterFactory'
+
+Changed the deprecated "EnglishPorterFilterFactory" to use "SnowballPorterFilterFactory".
+
+```
+<filter class="solr.EnglishPorterFilterFactory" protected="protwords.txt"/>
+```
+
+Becomes
+
+```
+<filter class="solr.SnowballPorterFilterFactory" language="English" protected="protwords.txt"/>
+```
+
+### Unable to use updateLog: _version_field
+
+collection1: org.apache.solr.common.SolrException:org.apache.solr.common.SolrException: Unable to use updateLog: _version_field must exist in schema, using indexed="true" stored="true" and multiValued="false" (_version_ is multiValued
+
+Changed the version of the schema from 1.1 to version 1.5 which includes these changes:
+
+```
+       1.2: omitTermFreqAndPositions attribute introduced, true by default
+            except for text fields.
+       1.3: removed optional field compress feature
+       1.4: autoGeneratePhraseQueries attribute introduced to drive QueryParser
+            behavior when a single string produces multiple tokens.  Defaults
+            to off for version >= 1.4
+       1.5: omitNorms defaults to true for primitive field types
+            (int, float, boolean, string…)
+```
+
+Also Added the following field to the schema.
+
+```
+<field name="_version_" type="long" indexed="true" stored="true"/> 
+```
+
 ```
 cp schema.xml schema.xml.bak 
 ```
