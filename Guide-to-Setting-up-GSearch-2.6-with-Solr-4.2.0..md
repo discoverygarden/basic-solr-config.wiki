@@ -25,10 +25,14 @@ cp -r /opt/solr/example/solr/collection1 $FEDORA_HOME/solr/
 # Update the solr schema.xml
 First backup the existing Schema, for reference incase any problems occur.
 
+```
+cp schema.xml schema.xml.bak 
+```
 
-Some potential problems with using the basic-solr-config schema.xml
+Use the provided schema file [schema.xml](../blob/modular/conf/schema.xml)
+### Some potential problems with using the basic-solr-config schema.xml
 
-### Error loading class 'solr.EnglishPorterFilterFactory'
+#### Error loading class 'solr.EnglishPorterFilterFactory'
 
 collection1: org.apache.solr.common.SolrException:org.apache.solr.common.SolrException: Plugin init failure for [schema.xml] fieldType "text": Plugin init failure for [schema.xml] analyzer/filter: Error loading class 'solr.EnglishPorterFilterFactory'
 
@@ -44,7 +48,7 @@ Becomes
 <filter class="solr.SnowballPorterFilterFactory" language="English" protected="protwords.txt"/>
 ```
 
-### Unable to use updateLog: _version_field
+#### Unable to use updateLog: _version_field
 
 collection1: org.apache.solr.common.SolrException:org.apache.solr.common.SolrException: Unable to use updateLog: _version_field must exist in schema, using indexed="true" stored="true" and multiValued="false" (_version_ is multiValued
 
@@ -65,10 +69,6 @@ Also Added the following field to the schema.
 
 ```
 <field name="_version_" type="long" indexed="true" stored="true"/> 
-```
-
-```
-cp schema.xml schema.xml.bak 
 ```
 
 # Install GSearch 2.6
