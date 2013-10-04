@@ -89,7 +89,7 @@ cd $FEDORA_HOME/tomcat/webapps/fedoragsearch/FgsConfig
 
 Backup the basic properties file, for reference incase any problems occur.
 
-```bash
+```
 cp fgsconfig-basic.properties fgsconfig-basic.properties.bak 
 ```
 
@@ -107,7 +107,7 @@ indexingDocXslt=foxmlToSolr
 
 Run the following commands: 
 
-```bash
+```
 ant generateIndexingXslt
 ant -f fgsconfig-basic.xml
 ```
@@ -118,7 +118,7 @@ Go to the index directory of the GSearch
 
 ```
 cd  $FEDORA_HOME/tomcat/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex
-``` 
+```
 
 Download [demoFoxmlToSolr.xslt](../blob/modular/demoFoxmlToSolr.xslt) and [islandora_transforms](../blob/modular/islandora_transforms) to your current directory.
 
