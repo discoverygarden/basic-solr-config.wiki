@@ -62,3 +62,29 @@ Run the following commands:
 ant generateIndexingXslt
 ant -f fgsconfig-basic.xml
 ```
+
+
+# FAQ
+
+## Couldn't Access http://<sitename>:8080/fedoragsearch/solr
+
+/usr/local/fedora/tomcat/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt was not present and it is the "default" solr xslt now in gsearch 2.6.
+
+Please read over sort out this issue see [Install GSearch](#install-gsearch-26)
+
+```
+cd $FEDORA_HOME/tomcat/webapps/fedoragsearch/FgsConfig 
+ant generateIndexingXslt
+ant -f fgsconfig-basic.xml
+```
+
+## When visiting http://<sitename>:8080/fedoragsearch/rest?operation=updateIndex the following error appears.
+
+Thu Oct 03 13:33:09 UTC 2013 IndexReader open error indexName=FgsIndex : ; nested exception is: org.apache.lucene.store.NoSuchDirectoryException: directory '/usr/local/fedora/solr/data/index' does not exist
+
+
+Check the basic properties file as needed be sure that:
+
+```
+indexDir=${local.FEDORA_HOME}/solr/collection1/data/index 
+```
