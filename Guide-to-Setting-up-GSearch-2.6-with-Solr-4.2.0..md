@@ -23,6 +23,13 @@ cp -r /opt/solr/example/solr/collection1 $FEDORA_HOME/solr/
 ```
 
 # Update the solr schema.xml
+
+Goto to your solr conf directory.
+
+```
+cd $FEDORA_HOME/solr/collection1/conf
+```
+
 First backup the existing Schema, for reference incase any problems occur.
 
 ```
