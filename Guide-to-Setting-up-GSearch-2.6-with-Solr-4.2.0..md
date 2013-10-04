@@ -1,4 +1,7 @@
 # Install Solr 4.2.0
+
+Stop Fedora
+
 Download [Solr 4.2.0](http://archive.apache.org/dist/lucene/solr/4.2.0/solr-4.2.0.tgz) to /opt 
 
 Make a symbolic link to the solr directory such that /opt/solr => /opt/solr-4.2.0
@@ -37,6 +40,7 @@ cp schema.xml schema.xml.bak
 ```
 
 Use the provided schema file [schema.xml](../blob/modular/conf/schema.xml)
+
 ### Some potential problems with using the basic-solr-config schema.xml
 
 #### Error loading class 'solr.EnglishPorterFilterFactory'
@@ -79,6 +83,9 @@ Also Added the following field to the schema.
 ```
 
 # Install GSearch 2.6
+
+Start Fedora
+
 Place the GSearch 2.6 [fedoragsearch.war](http://downloads.sourceforge.net/fedora-commons/fedoragsearch-2.6.zip) file in $FEDORA_HOME/tomcat/webapps
 
 Navigate to $FEDORA_HOME/tomcat/webapps/fedoragsearch/FgsConfig.
