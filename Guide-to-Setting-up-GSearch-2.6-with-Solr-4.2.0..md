@@ -7,7 +7,7 @@ Download [Solr 4.2.0](http://archive.apache.org/dist/lucene/solr/4.2.0/solr-4.2.
 Make a symbolic link to the solr directory such that /opt/solr => /opt/solr-4.2.0
 
 ```
-ln -s /opt/solr/solr-4.2.0 /opt/solr
+ln -s /opt/solr-4.2.0 /opt/solr
 ```
 
 Add the following XML file to $FEDORA_HOME/tomcat/conf/Catalina/localhost/solr.xml
