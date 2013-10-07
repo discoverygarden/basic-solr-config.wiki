@@ -19,10 +19,10 @@ Add the following XML file to $FEDORA_HOME/tomcat/conf/Catalina/localhost/solr.x
 </Context>
 ```
 
-Copy over the default configuration files for "collection1" from /opt/solr/example/solr/collection1 to $FEDORA_HOME/solr
+Copy over the default configuration files for "collection1" from /opt/solr/example/solr/collection1 to $FEDORA_HOME/solr/collection1
 
 ```
-cp -r /opt/solr/example/solr/collection1 $FEDORA_HOME/solr/
+cp -r /opt/solr/example/solr/collection1 $FEDORA_HOME/solr/collection1
 ```
 
 # Update the solr schema.xml
