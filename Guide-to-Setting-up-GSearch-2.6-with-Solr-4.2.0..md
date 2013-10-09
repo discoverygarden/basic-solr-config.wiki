@@ -129,6 +129,12 @@ cd  $FEDORA_HOME/tomcat/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/ind
 
 Download [demoFoxmlToSolr.xslt](../blob/modular/demoFoxmlToSolr.xslt) and [islandora_transforms](../blob/modular/islandora_transforms) to your current directory.
 
+Uncomment the resolver in index.properties
+
+```
+fgsindex.uriResolver    = dk.defxws.fedoragsearch.server.URIResolverImpl
+```
+
 Backup the original foxmlToSolr.xslt file. 
 
 ```
