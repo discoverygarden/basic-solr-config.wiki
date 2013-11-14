@@ -127,30 +127,12 @@ Go to the index directory of the GSearch
 cd  $FEDORA_HOME/tomcat/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex
 ```
 
-Download [demoFoxmlToSolr.xslt](../blob/modular/demoFoxmlToSolr.xslt) and [islandora_transforms](../blob/modular/islandora_transforms) to your current directory.
+Download [foxmlToSolr.xslt](../blob/modular/foxmlToSolr.xslt) and [islandora_transforms](../blob/modular/islandora_transforms) to your current directory.
 
 Uncomment the resolver in index.properties
 
 ```
 fgsindex.uriResolver    = dk.defxws.fedoragsearch.server.URIResolverImpl
-```
-
-Backup the original foxmlToSolr.xslt file. 
-
-```
-cp foxmlToSolr.xslt foxmlToSolr.xslt.bak
-```
- 
-Rename demoFoxmlToSolr.xslt to foxmlToSolr.xslt
-
-```
-mv demoFoxmlToSolr.xslt to foxmlToSolr.xslt
-```
-
-Replace the name of the GSearch index from "gsearch_solr" to "FgsIndex", and create a backup of all the original files. 
-
-```
-find . -name "*.xslt" | xargs perl -p -i.bak -e "s/gsearch_solr/FgsIndex/g"
 ```
 
 If you keep Fedora or Tomcat in the non-default location, you will need to update each of the *.xslt files to reflect that as well.
