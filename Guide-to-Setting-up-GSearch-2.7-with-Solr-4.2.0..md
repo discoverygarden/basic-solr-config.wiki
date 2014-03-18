@@ -115,11 +115,11 @@ sed -i '782i<str name="fl">*</str>' solrconfig.xml
 sed -i '783i<str name="q.alt">*:*</str>' solrconfig.xml
 sed -i '784i<str name="qf">dc.title^5 dc.subject^3 dc.description^3 dc.creator^3 dc.contributor^3 dc.type^1 dc.relation^1 dc.publisher^1 mods_identifier_local_ms^3 ds.WARC_FILTER^1 text_nodes_HOCR_hlt^1 mods_subject_hierarchicalGeographic_region_ms^3 mods_identifier_hdl_mt^3 dc.identifier^3 PID^0.5 catch_all_fields_mt^0.1</str>' solrconfig.xml
 ```
-# Install GSearch 2.6
+# Install GSearch 2.7
 
 Start Fedora
 
-Place the GSearch 2.6 [fedoragsearch.war](http://downloads.sourceforge.net/fedora-commons/fedoragsearch-2.6.zip) file in $FEDORA_HOME/tomcat/webapps
+Place the GSearch 2.7 [fedoragsearch.war](http://downloads.sourceforge.net/fedora-commons/fedoragsearch-2.7.zip) file in $FEDORA_HOME/tomcat/webapps
 
 Navigate to $FEDORA_HOME/tomcat/webapps/fedoragsearch/FgsConfig.
 
@@ -177,7 +177,7 @@ Restart Fedora
 
 ## Couldn't Access http://<sitename>:8080/fedoragsearch/solr
 
-/usr/local/fedora/tomcat/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt was not present and it is the "default" solr xslt now in gsearch 2.6.
+/usr/local/fedora/tomcat/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt was not present and it is the "default" solr xslt now in gsearch 2.7.
 
 Please read over sort out this issue see [Install GSearch](#install-gsearch-26)
 
