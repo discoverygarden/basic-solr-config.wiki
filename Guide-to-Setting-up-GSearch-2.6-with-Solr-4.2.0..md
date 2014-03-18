@@ -82,6 +82,39 @@ Also Added the following field to the schema.
 <field name="_version_" type="long" indexed="true" stored="true"/> 
 ```
 
+# Update the solrconfig.xml
+Goto to your solr conf directory.
+
+```
+cd $FEDORA_HOME/solr/collection1/conf
+```
+First backup the existing Schema, for reference incase any problems occur.
+
+```
+cp solrconfig.xml solrconfig.xml.bak 
+```
+Tell solr that we want changes to be flushed and make changes available right away
+```
+sed -i 's|<openSearcher>false</openSearcher>|<openSearcher>true</openSearcher>|g' solrconfig.xml
+```
+Increase the size of the cache
+``` 
+sed -i 's|<queryResultWindowSize>20</queryResultWindowSize>|<queryResultWindowSize>50</queryResultWindowSize>|g' solrconfig.xml
+```
+Enable backwards compatibility
+```
+sed -i 's|<requestDispatcher handleSelect="false" >|<requestDispatcher handleSelect="true" >|g' solrconfig.xml
+```
+Not 100% certain if this is necessary...
+```
+sed -i 's|<int name="rows">10</int>|<int name="rows">20</int>|g' solrconfig.xml
+```
+Update the /select requestHandler to tell solr about some of the fun things we want to index - makes islandora basic solr search work
+```
+sed -i '782i<str name="fl">*</str>' solrconfig.xml
+sed -i '783i<str name="q.alt">*:*</str>' solrconfig.xml
+sed -i '784i<str name="qf">dc.title^5 dc.subject^3 dc.description^3 dc.creator^3 dc.contributor^3 dc.type^1 dc.relation^1 dc.publisher^1 mods_identifier_local_ms^3 ds.WARC_FILTER^1 text_nodes_HOCR_hlt^1 mods_subject_hierarchicalGeographic_region_ms^3 mods_identifier_hdl_mt^3 dc.identifier^3 PID^0.5 catch_all_fields_mt^0.1</str>' solrconfig.xml
+```
 # Install GSearch 2.6
 
 Start Fedora
