@@ -105,11 +105,7 @@ Enable backwards compatibility
 ```
 sed -i 's|<requestDispatcher handleSelect="false" >|<requestDispatcher handleSelect="true" >|g' solrconfig.xml
 ```
-Not 100% certain if this is necessary...
-```
-sed -i 's|<int name="rows">10</int>|<int name="rows">20</int>|g' solrconfig.xml
-```
-Update the /select requestHandler to tell solr about some of the fun things we want to index - makes islandora basic solr search work
+Update the /select requestHandler to tell solr about some of the fun things we want to index - makes islandora basic solr search work. The following commands will add some lines to your config file.
 ```
 sed -i '782i<str name="fl">*</str>' solrconfig.xml
 sed -i '783i<str name="q.alt">*:*</str>' solrconfig.xml
