@@ -1,5 +1,5 @@
 ## Fedora Gsearch Multithreading
-/app/local/fedora-3.6.2/server/config/fedora.fcfg
+$FEDORA_HOME/server/config/fedora.fcfg
 
 ```xml
 <datastore id="apimUpdateMessages">
@@ -62,7 +62,7 @@ The bufferSafeCapcity under the localMulgaraTriplestore can also be increased to
 ## Mutithreading Gsearch
 =======
 go to 
-/app/local/fedora-3.6.2/tomcat/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/updater
+$CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/updater
 edit FgsUpdaters/updater.properties
 change: 
 `topic.fedoraAPIM            = fedora.apim.update`
@@ -79,7 +79,7 @@ open FgsUpdater1-4 and edit updaters.properties, client.id to fedoragsearch1-4 s
 open
 
 
-`/app/local/fedora-3.6.2/tomcat/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/fedoragsearch.properties`
+`$CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/fedoragsearch.properties`
 change:
 `fedoragsearch.updaterNames                                                                      = FgsUpdaters`
 
