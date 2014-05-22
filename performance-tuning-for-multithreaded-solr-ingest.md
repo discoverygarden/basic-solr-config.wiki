@@ -57,7 +57,7 @@ Change To
 ```
 ## Light Mulgara Tuning
 --------
-The bufferSafeCapcity under the localMulgaraTriplestore can also be increased to 80,000 or so dependin on the hardware it's under. bufferflusBatchhsize and autoflushbuffersize can also be comfortable doubled. 
+The bufferSafeCapacity under the localMulgaraTriplestore can also be increased to 80,000 or so depending on the hardware it's under. bufferFlushBatchSize and autoFlushBufferSize can also be comfortable doubled. 
 
 ## Mutithreading Gsearch
 =======
