@@ -50,7 +50,7 @@ Change To
             &quot;apimAccess&quot; are the only supported message types.</comment>
     </param>
     <param name="name" value="fedora.apim.access"/>
-    <param name="type" value="queue">
+    <param name="type" value="topic">
       <comment>Optional, defaults to topic.</comment>
     </param>
   </datastore>
