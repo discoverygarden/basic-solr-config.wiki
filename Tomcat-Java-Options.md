@@ -1,4 +1,4 @@
-This is aimed at a Production Tomcat running Fedora, GSearch and Solr.
+This is aimed at a production Tomcat running Fedora, GSearch and Solr.
 
 * All Versions
     * at least 1 gig minimal memory `-Xms1000m`
