@@ -115,7 +115,7 @@ sed -i '784i<str name="qf">dc.title^5 dc.subject^3 dc.description^3 dc.creator^3
 
 Start Fedora
 
-Place the fedoragsearch.war file in $FEDORA_HOME/tomcat/webapps
+Place the [fedoragsearch.war](https://github.com/discoverygarden/gsearch/releases) file in $FEDORA_HOME/tomcat/webapps
 
 Navigate to $FEDORA_HOME/tomcat/webapps/fedoragsearch/FgsConfig.
 
@@ -123,7 +123,7 @@ Navigate to $FEDORA_HOME/tomcat/webapps/fedoragsearch/FgsConfig.
 cd $FEDORA_HOME/tomcat/webapps/fedoragsearch/FgsConfig
 ```
 
-Backup the basic properties file, for reference incase any problems occur.
+Backup the basic properties file, for reference in case any problems occur.
 
 ```
 cp fgsconfig-basic.properties fgsconfig-basic.properties.bak 
