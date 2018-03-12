@@ -38,15 +38,14 @@
     cp -r /opt/solr/example/solr $FEDORA_HOME/solr
     ```
 
+
 # Configure Solr
 
-Go to to your solr conf directory. 
+Overwrite the example Solr config with that provided in our branch. Before Solr 4, this was something like `$FEDORA_HOME/solr/conf`. For 4 and later, it should be something like `$FEDORA_HOME/solr/collection1/conf`:
 
-8. Overwrite the example Solr config with that provided in our branch. Before Solr 4, this was something like `$FEDORA_HOME/solr/conf`. For 4 and later, it should be something like `$FEDORA_HOME/solr/collection1/conf`:
-
-    ```bash
-    cp -r /opt/gsearch_config/conf $FEDORA_HOME/solr/collection1/conf
-    ```
+```bash
+cp -r /opt/gsearch_config/conf $FEDORA_HOME/solr/collection1/conf
+```
 
 ## Some potential problems with using the basic-solr-config schema.xml
 
