@@ -1,3 +1,5 @@
+NOTE: [Some documentation less-specific to Solr 4.2.0 has been started](../Install-Solr-and-GSearch)
+
 # Install Solr 4.2.0
 
 Stop Fedora
