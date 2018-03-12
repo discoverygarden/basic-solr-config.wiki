@@ -1,3 +1,10 @@
+# Contents:
+* [Install Solr](#install-solr)
+* [Configure Solr](#configure-solr)
+    * [Potential issues](#potential-solr-config-issues)
+* [Install GSearch](#install-gsearch)
+* [FAQ](#faq)
+
 # Install Solr
 
 1. Stop Fedora.
@@ -47,15 +54,15 @@ Overwrite the example Solr config with that provided in our branch. Before Solr 
 cp -r /opt/gsearch_config/conf $FEDORA_HOME/solr/collection1/conf
 ```
 
-## Some potential problems with using the basic-solr-config schema.xml
+## Potential Solr config issues
 
-### Error loading class 'solr.EnglishPorterFilterFactory'
+### Error loading class `solr.EnglishPorterFilterFactory`
 
 ```
 collection1: org.apache.solr.common.SolrException:org.apache.solr.common.SolrException: Plugin init failure for [schema.xml] fieldType "text": Plugin init failure for [schema.xml] analyzer/filter: Error loading class 'solr.EnglishPorterFilterFactory'
 ```
 
-Changed the deprecated "EnglishPorterFilterFactory" to use "SnowballPorterFilterFactory".
+Changed the deprecated `EnglishPorterFilterFactory` to use `SnowballPorterFilterFactory`.
 
 ```xml
 <filter class="solr.EnglishPorterFilterFactory" protected="protwords.txt"/>
@@ -140,14 +147,16 @@ With Fedora still stopped:
     ```bash
     cp /opt/gsearch/foxmlToSolr.xslt $FEDORA_HOME/tomcat/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt
     ```
+    
+    NOTE: If you keep Fedora or Tomcat in the non-default location, you will need to update the paths of referenced/included `*.xslt` files to reflect the target location.
 
 9. Copy `/opt/gsearch_config/islandora_transforms` to `$FEDORA_HOME/tomcat/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex`:
 
     ```bash
     cp -r /opt/gsearch_config/islandora_transforms $FEDORA_HOME/tomcat/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex
     ```
-
-NOTE: If you keep Fedora or Tomcat in the non-default location, you will need to update each of the `*.xslt` files to reflect that as well.
+    
+    NOTE: If you keep Fedora or Tomcat in the non-default location, you will need to update each of the `*.xslt` files to reflect the target location.
 
 10. Start Fedora
 
@@ -166,7 +175,7 @@ ant generateIndexingXslt
 ant -f fgsconfig-basic.xml
 ```
 
-## When visiting http://<sitename>:8080/fedoragsearch/rest?operation=updateIndex the following error appears.
+## When visiting `http://<sitename>:8080/fedoragsearch/rest?operation=updateIndex` the following error appears.
 
 ```
 Thu Oct 03 13:33:09 UTC 2013 IndexReader open error indexName=FgsIndex : ; nested exception is: org.apache.lucene.store.NoSuchDirectoryException: directory '/usr/local/fedora/solr/data/index' does not exist
