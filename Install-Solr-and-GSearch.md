@@ -94,8 +94,14 @@ Also Added the following field to the schema.
 
 # Install GSearch
 
-1. Start Fedora
-2. Place the [fedoragsearch.war](https://github.com/discoverygarden/gsearch/releases) file in `$FEDORA_HOME/tomcat/webapps`
+With Fedora still stopped:
+1. Place the [fedoragsearch.war](https://github.com/discoverygarden/gsearch/releases) file in `$FEDORA_HOME/tomcat/webapps`
+2. Unzip the placed `.war` file:
+
+    ```bash
+    unzip $FEDORA_HOME/tomcat/webapps/fedoragsearch.war -d $FEDORA_HOME/tomcat/webapps/fedoragsearch
+    ```
+
 3. Navigate to `$FEDORA_HOME/tomcat/webapps/fedoragsearch/FgsConfig`
 
     ```bash
@@ -122,7 +128,7 @@ Also Added the following field to the schema.
     ant -f fgsconfig-basic.xml
     ```
 
-6. Install the [DGI GSearch Extensions](https://github.com/discoverygarden/dgi_gsearch_extensions) to GSearch.
+6. Install the [DGI GSearch Extensions](https://github.com/discoverygarden/dgi_gsearch_extensions) to GSearch. See its included directions for details.
 7. Go to the index directory of the GSearch:
 
     ```bash
@@ -143,7 +149,7 @@ Also Added the following field to the schema.
 
 NOTE: If you keep Fedora or Tomcat in the non-default location, you will need to update each of the `*.xslt` files to reflect that as well.
 
-10. Restart Fedora
+10. Start Fedora
 
 
 # FAQ
