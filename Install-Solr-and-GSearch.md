@@ -5,6 +5,15 @@
 * [Install GSearch](#install-gsearch)
 * [FAQ](#faq)
 
+# Common Properties
+
+| Variables | Typical Value | Description |
+| --- | --- | --- |
+| `$FEDORA_HOME` | `/usr/local/fedora` | The directory into which Fedora has been installed.
+| `$CATALINA_HOME` | `$FEDORA_HOME/tomcat` | Location of the Tomcat installation. Typical value assumes that the Fedora-provided Tomcat is being used, or an equivalent environment has been setup. |
+
+NOTE: We assume the use of a single instance of Tomcat in this documentation. If multiple are being served, it may be necessary to substitute `$CATALINA_BASE` instead of `$CATALINA_HOME` in most cases.
+
 # Install Solr
 
 1. Stop Fedora.
@@ -30,7 +39,7 @@
     ln -s /opt/solr-4.2.0 /opt/solr
     ```
 
-5. Add the following XML file to `$FEDORA_HOME/tomcat/conf/Catalina/localhost/solr.xml`. The `/Context/@docBase` attribute should be altered to point at the `.war` unpacked from the archive above, in the `/opt/solr/dist` directory.
+5. Add the following XML file to `$CATALINA_HOME/conf/Catalina/localhost/solr.xml`. The `/Context/@docBase` attribute should be altered to point at the `.war` unpacked from the archive above, in the `/opt/solr/dist` directory.
 
     ```xml
     <?xml version="1.0" encoding="UTF-8"?>
@@ -106,16 +115,16 @@ With Fedora still stopped:
 2. Unzip the placed `.war` file:
 
     ```bash
-    unzip $FEDORA_HOME/tomcat/webapps/fedoragsearch.war -d $FEDORA_HOME/tomcat/webapps/fedoragsearch
+    unzip $CATALINA_HOME/webapps/fedoragsearch.war -d $CATALINA_HOME/webapps/fedoragsearch
     ```
 
-3. Navigate to `$FEDORA_HOME/tomcat/webapps/fedoragsearch/FgsConfig`
+3. Navigate to `$CATALINA_HOME/webapps/fedoragsearch/FgsConfig`
 
     ```bash
-    cd $FEDORA_HOME/tomcat/webapps/fedoragsearch/FgsConfig
+    cd $CATALINA_HOME/webapps/fedoragsearch/FgsConfig
     ```
     
-4. Modify the `fgsconfig-basic.properties` file as needed be sure that the following properties are set correctly: `<path to fedora home>` should be the absolute path to your `$FEDORA_HOME` directory; typically, something like `/usr/local/fedora`:
+4. Modify the `fgsconfig-basic.properties` file as needed be sure that the following properties are set correctly: `<path to fedora home>` should be the absolute path to your `$FEDORA_HOME` directory:
 
     ```bash
     configDisplayName=configDemoOnSolr
@@ -139,21 +148,21 @@ With Fedora still stopped:
 7. Go to the index directory of the GSearch:
 
     ```bash
-    cd  $FEDORA_HOME/tomcat/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex
+    cd  $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex
     ```
 
-8. Overwrite `$FEDORA_HOME/tomcat/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt` with `/opt/gsearch_config/foxmlToSolr.xslt`:
+8. Overwrite `$CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt` with `/opt/gsearch_config/foxmlToSolr.xslt`:
 
     ```bash
-    cp /opt/gsearch/foxmlToSolr.xslt $FEDORA_HOME/tomcat/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt
+    cp /opt/gsearch/foxmlToSolr.xslt $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt
     ```
     
     NOTE: If you keep Fedora or Tomcat in the non-default location, you will need to update the paths of referenced/included `*.xslt` files to reflect the target location.
 
-9. Copy `/opt/gsearch_config/islandora_transforms` to `$FEDORA_HOME/tomcat/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex`:
+9. Copy `/opt/gsearch_config/islandora_transforms` to `$CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex`:
 
     ```bash
-    cp -r /opt/gsearch_config/islandora_transforms $FEDORA_HOME/tomcat/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex
+    cp -r /opt/gsearch_config/islandora_transforms $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex
     ```
     
     NOTE: If you keep Fedora or Tomcat in the non-default location, you will need to update each of the `*.xslt` files to reflect the target location.
@@ -165,12 +174,12 @@ With Fedora still stopped:
 
 ## Couldn't Access `http://<sitename>:8080/fedoragsearch/rest`
 
-/usr/local/fedora/tomcat/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt was not present and it is the "default" solr xslt now in gsearch 2.7+.
+`$CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt` was not present and it is the "default" solr xslt now in gsearch 2.7+.
 
 Please read over sort out this issue see [Install GSearch](#install-gsearch-26)
 
 ```
-cd $FEDORA_HOME/tomcat/webapps/fedoragsearch/FgsConfig 
+cd $CATALINA_HOME/webapps/fedoragsearch/FgsConfig 
 ant generateIndexingXslt
 ant -f fgsconfig-basic.xml
 ```
