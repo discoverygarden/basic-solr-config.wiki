@@ -62,13 +62,13 @@ cp -r /opt/gsearch_config/conf $FEDORA_HOME/solr/collection1/conf
 collection1: org.apache.solr.common.SolrException:org.apache.solr.common.SolrException: Plugin init failure for [schema.xml] fieldType "text": Plugin init failure for [schema.xml] analyzer/filter: Error loading class 'solr.EnglishPorterFilterFactory'
 ```
 
-Changed the deprecated `EnglishPorterFilterFactory` to use `SnowballPorterFilterFactory`.
+Change the deprecated `EnglishPorterFilterFactory` to use `SnowballPorterFilterFactory`, such that:
 
 ```xml
 <filter class="solr.EnglishPorterFilterFactory" protected="protwords.txt"/>
 ```
 
-Becomes
+becomes:
 
 ```xml
 <filter class="solr.SnowballPorterFilterFactory" language="English" protected="protwords.txt"/>
